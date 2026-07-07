@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RegisterForm</class>
+ <widget class="QWidget" name="RegisterForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>850</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Đăng ký - Comic App</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Nền tổng thể: Gradient nhẹ */
+QWidget#RegisterForm {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, stop:0 #ffffff, stop:1 #f2d5a9);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Card chứa Form */
+QFrame#formCard {
+    background-color: #ffffff;
+    border-radius: 24px;
+}
+
+/* Tiêu đề */
+QLabel#labelTitle {
+    color: #e7514c;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+/* Wrapper cho Input để có góc bo 16px và viền */
+QFrame.InputWrapper {
+    background-color: #ffffff;
+    border: 2px solid #8397b3;
+    border-radius: 16px;
+}
+QFrame.InputWrapper:hover {
+    border: 2px solid #ebcd54;
+}
+
+/* LineEdit bên trong */
+QLineEdit {
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    color: #333333;
+    padding: 2px;
+}
+
+/* Nút Đăng Ký */
+QPushButton#btnRegisterAction {
+    background-color: #e7514c;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 16px;
+    padding: 14px;
+}
+QPushButton#btnRegisterAction:hover {
+    background-color: #c9403a;
+}
+QPushButton#btnRegisterAction:pressed {
+    background-color: #a32f2a;
+}
+
+/* Nút Quay lại đăng nhập */
+QPushButton#btnGoToLogin {
+    color: #8397b3;
+    font-size: 14px;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+}
+QPushButton#btnGoToLogin:hover {
+    color: #688c45;
+    text-decoration: underline;
+}
+
+/* Icon nhãn */
+QLabel.IconLabel {
+    min-width: 24px;
+    min-height: 24px;
+    max-width: 24px;
+    max-height: 24px;
+}
+
+/* Nút Eye Icon */
+QPushButton.EyeBtn {
+    background: transparent;
+    border: none;
+    min-width: 24px;
+    max-width: 24px;
+}
+QPushButton.EyeBtn:hover {
+    background-color: #f2d5a9;
+    border-radius: 12px;
+}
+
+/* Footer */
+QLabel#labelFooter {
+    color: #8397b3;
+    font-size: 12px;
+}
+</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>20</number>
+   </property>
+   <property name="leftMargin">
+    <number>30</number>
+   </property>
+   <property name="topMargin">
+    <number>30</number>
+   </property>
+   <property name="rightMargin">
+    <number>30</number>
+   </property>
+   <property name="bottomMargin">
+    <number>30</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="formCard">
+     <property name="minimumSize">
+      <size>
+       <width>400</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>420</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QVBoxLayout" name="formLayout">
+      <property name="spacing">
+       <number>18</number>
+      </property>
+      <property name="leftMargin">
+       <number>40</number>
+      </property>
+      <property name="topMargin">
+       <number>40</number>
+      </property>
+      <property name="rightMargin">
+       <number>40</number>
+      </property>
+      <property name="bottomMargin">
+       <number>30</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="labelTitle">
+        <property name="text">
+         <string>Đăng Ký Tài Khoản</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacerTop">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeType">
+         <enum>QSizePolicy::Fixed</enum>
+        </property>
+        <property name="sizeHint">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QFrame" name="frameUsername">
+        <property name="class" stdset="0">
+         <string>InputWrapper</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>50</height>
+         </size>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayoutUser">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>12</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="rightMargin">
+          <number>12</number>
+         </property>
+         <property name="bottomMargin">
+          <number>5</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="iconUser">
+           <property name="class" stdset="0">
+            <string>IconLabel</string>
+           </property>
+           <property name="text">
+            <string>👤</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="regUsername">
+           <property name="placeholderText">
+            <string>Tên đăng nhập mới</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="framePassword">
+        <property name="class" stdset="0">
+         <string>InputWrapper</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>50</height>
+         </size>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayoutPass">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>12</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="rightMargin">
+          <number>12</number>
+         </property>
+         <property name="bottomMargin">
+          <number>5</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="iconPass">
+           <property name="class" stdset="0">
+            <string>IconLabel</string>
+           </property>
+           <property name="text">
+            <string>🔒</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="regPassword">
+           <property name="echoMode">
+            <enum>QLineEdit::Password</enum>
+           </property>
+           <property name="placeholderText">
+            <string>Mật khẩu</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnShowPass1">
+           <property name="class" stdset="0">
+            <string>EyeBtn</string>
+           </property>
+           <property name="text">
+            <string>👁</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frameConfirmPassword">
+        <property name="class" stdset="0">
+         <string>InputWrapper</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>50</height>
+         </size>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayoutConfirmPass">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>12</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="rightMargin">
+          <number>12</number>
+         </property>
+         <property name="bottomMargin">
+          <number>5</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="iconConfirmPass">
+           <property name="class" stdset="0">
+            <string>IconLabel</string>
+           </property>
+           <property name="text">
+            <string>🔒</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="regConfirmPassword">
+           <property name="echoMode">
+            <enum>QLineEdit::Password</enum>
+           </property>
+           <property name="placeholderText">
+            <string>Xác nhận mật khẩu</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnShowPass2">
+           <property name="class" stdset="0">
+            <string>EyeBtn</string>
+           </property>
+           <property name="text">
+            <string>👁</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacerMid">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeType">
+         <enum>QSizePolicy::Fixed</enum>
+        </property>
+        <property name="sizeHint">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnRegisterAction">
+        <property name="text">
+         <string>Đăng Ký</string>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnGoToLogin">
+        <property name="text">
+         <string>Đã có tài khoản? Quay lại đăng nhập</string>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacerBottom">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelFooter">
+        <property name="text">
+         <string>© 2026 Comic Haven - Thế giới truyện tranh</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="illustrationFrame">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutIllustration">
+      <item>
+       <widget class="QLabel" name="labelIllustration">
+        <property name="styleSheet">
+         <string notr="true">/* Giả lập hình ảnh minh họa bằng màu sắc hoặc thiết lập pixmap sau */
+background-color: transparent;
+color: #8397b3;
+font-size: 16px;
+border: 2px dashed #ebcd54;
+border-radius: 20px;</string>
+        </property>
+        <property name="text">
+         <string>[ Hình minh họa (Illustration) hiển thị tại đây ]</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>300</width>
+          <height>350</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="verticalSpacer_2">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

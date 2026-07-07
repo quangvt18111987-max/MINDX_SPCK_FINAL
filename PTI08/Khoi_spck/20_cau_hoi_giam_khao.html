@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 Câu Hỏi Giám Khảo — Quản Lý Kho Hải Sản</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-answer: #0d9488;
+            --bg-answer-body: #134e4a;
+            --accent-blue: #38bdf8;
+            --accent-cyan: #22d3ee;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #fb7185;
+            --accent-violet: #a78bfa;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-subtle: rgba(148, 163, 184, 0.12);
+            --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0f766e 100%);
+            padding: 60px 20px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(34, 211, 238, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(56, 189, 248, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-cyan);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f1f5f9, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 0 auto 24px;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-meta span .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* ── MAIN CONTAINER ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* ── SECTION HEADERS ── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 50px 0 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .section-header:first-child {
+            margin-top: 0;
+        }
+
+        .section-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-header p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Section color themes */
+        .section-blue .section-icon { background: rgba(56, 189, 248, 0.15); }
+        .section-green .section-icon { background: rgba(52, 211, 153, 0.15); }
+        .section-amber .section-icon { background: rgba(251, 191, 36, 0.15); }
+        .section-rose .section-icon { background: rgba(251, 113, 133, 0.15); }
+        .section-violet .section-icon { background: rgba(167, 139, 250, 0.15); }
+
+        /* ── QUESTION CARDS ── */
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .question-header {
+            padding: 22px 26px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .question-header:hover {
+            background: rgba(148, 163, 184, 0.04);
+        }
+
+        .question-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .question-text {
+            flex: 1;
+        }
+
+        .question-text h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.55;
+        }
+
+        .toggle-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(148, 163, 184, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 4px;
+            transition: transform 0.3s ease, background 0.2s;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .question-card.open .toggle-icon {
+            transform: rotate(180deg);
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+        }
+
+        /* ── ANSWER PANEL ── */
+        .answer-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .question-card.open .answer-panel {
+            max-height: 600px;
+        }
+
+        .answer-content {
+            padding: 0 26px 24px;
+            margin-left: 52px;
+        }
+
+        .answer-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent-emerald);
+            margin-bottom: 10px;
+        }
+
+        .answer-body {
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(20, 83, 45, 0.06));
+            border: 1px solid rgba(52, 211, 153, 0.12);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .answer-body p {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.75;
+        }
+
+        .answer-body strong {
+            color: var(--accent-emerald);
+            font-weight: 600;
+        }
+
+        .answer-body ul {
+            margin: 8px 0 4px 18px;
+            list-style: none;
+        }
+
+        .answer-body ul li {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            padding: 3px 0;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .answer-body ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        /* Question number color themes */
+        .q-blue .question-number { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); }
+        .q-green .question-number { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); }
+        .q-amber .question-number { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); }
+        .q-rose .question-number { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
+        .q-violet .question-number { background: rgba(167, 139, 250, 0.15); color: var(--accent-violet); }
+
+        /* ── TIP BOX ── */
+        .tip-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(245, 158, 11, 0.04));
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-top: 40px;
+        }
+
+        .tip-box h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-amber);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-box p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 20px;
+        }
+
+        /* ── EXPAND ALL BUTTON ── */
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .btn-expand-all {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--accent-blue);
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-expand-all:hover {
+            background: rgba(56, 189, 248, 0.18);
+            transform: translateY(-1px);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.7rem; }
+            .hero { padding: 40px 16px 36px; }
+            .container { padding: 24px 14px 60px; }
+            .question-header { padding: 18px 16px; gap: 12px; }
+            .answer-content { margin-left: 0; padding: 0 16px 20px; }
+            .hero-meta { gap: 14px; }
+        }
+
+        /* ── PRINT ── */
+        @media print {
+            body { background: #fff; color: #111; }
+            .hero { background: #f8fafc; border-bottom: 2px solid #e2e8f0; }
+            .hero h1 { -webkit-text-fill-color: #0f172a; }
+            .question-card { border: 1px solid #e2e8f0; break-inside: avoid; }
+            .question-card .answer-panel { max-height: none !important; }
+            .answer-body { background: #f0fdfa; border-color: #99f6e4; }
+            .answer-body p, .answer-body li { color: #334155; }
+            .toggle-icon, .controls { display: none; }
+            .question-number { border: 1px solid #cbd5e1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════ HERO HEADER ═══════════════ -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">🐟 Vấn đáp dự án SPCK</span>
+            <h1>20 Câu Hỏi Giám Khảo</h1>
+            <p class="hero-subtitle">Dự án <strong>Quản Lý Kho Hải Sản</strong> — Python · PyQt6 · Qt Designer</p>
+            <div class="hero-meta">
+                <span><span class="dot" style="background: var(--accent-cyan)"></span> 20 câu hỏi</span>
+                <span><span class="dot" style="background: var(--accent-emerald)"></span> Kèm gợi ý trả lời</span>
+                <span><span class="dot" style="background: var(--accent-amber)"></span> Tập trung chức năng & sử dụng</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main class="container">
+
+        <div class="controls">
+            <button class="btn-expand-all" onclick="toggleAll()">📖 Mở tất cả đáp án</button>
+        </div>
+
+        <!-- ════════ PHẦN 1 ════════ -->
+        <div class="section-header section-blue">
+            <div class="section-icon">📦</div>
+            <div>
+                <h2>Phần 1: Tổng Quan & Ý Tưởng</h2>
+                <p>Câu 1 – 4</p>
+            </div>
+        </div>
+
+        <!-- CÂU 1 -->
+        <div class="question-card q-blue">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">01</div>
+                <div class="question-text">
+                    <h3>Hãy giới thiệu ngắn gọn về ứng dụng này. Nó giải quyết vấn đề gì trong thực tế và ai sẽ là người sử dụng chính?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Đây là phần mềm <strong>Quản Lý Kho Hải Sản</strong> — giúp theo dõi hàng hóa hải sản trong kho: biết kho đang có gì, bao nhiêu kg, nhập thêm hàng hoặc xuất hàng đi bán.</p>
+                        <p>Nói đơn giản: thay vì ghi sổ tay, mình dùng app máy tính để quản lý. <strong>Người dùng chính</strong> là chủ cửa hàng hải sản, nhân viên kho, hoặc tiểu thương bán hải sản nhỏ lẻ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 2 -->
+        <div class="question-card q-blue">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">02</div>
+                <div class="question-text">
+                    <h3>Tại sao chọn Python kết hợp PyQt6 và Qt Designer để làm ứng dụng desktop, thay vì làm web hoặc app điện thoại?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>Python</strong> là ngôn ngữ dễ học, được dạy trong chương trình Tin học phổ thông nên phù hợp để làm dự án.</p>
+                        <p><strong>PyQt6</strong> giúp tạo giao diện cửa sổ (nút bấm, bảng, ô nhập...) trên máy tính. <strong>Qt Designer</strong> là công cụ kéo-thả giao diện trực quan — không cần viết code giao diện từ đầu, chỉ cần kéo thả rồi xuất ra file <code>.ui</code>.</p>
+                        <p>App desktop chạy <strong>offline</strong> (không cần internet), không cần server, phù hợp cho cửa hàng nhỏ chỉ cần 1 máy tính để quản lý.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 3 -->
+        <div class="question-card q-blue">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">03</div>
+                <div class="question-text">
+                    <h3>Ứng dụng dùng file JSON để lưu dữ liệu. Tại sao chọn JSON mà không dùng cơ sở dữ liệu như SQLite? Ưu và nhược điểm là gì?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>JSON</strong> giống như một file text có cấu trúc — mở ra là đọc được luôn, rất dễ hiểu và dễ sửa.</p>
+                        <p><strong>Ưu điểm:</strong></p>
+                        <ul>
+                            <li>Đơn giản, không cần cài thêm phần mềm hay thư viện phức tạp</li>
+                            <li>Dễ đọc bằng mắt thường (mở bằng Notepad cũng xem được)</li>
+                            <li>Phù hợp dự án nhỏ, ít dữ liệu</li>
+                        </ul>
+                        <p><strong>Nhược điểm:</strong></p>
+                        <ul>
+                            <li>Khi dữ liệu lớn (hàng ngàn sản phẩm) thì sẽ chậm vì phải đọc/ghi toàn bộ file</li>
+                            <li>Không tìm kiếm hay lọc nhanh được như cơ sở dữ liệu</li>
+                            <li>Nếu nhiều người cùng dùng 1 lúc, file có thể bị ghi đè lẫn nhau</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 4 -->
+        <div class="question-card q-blue">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">04</div>
+                <div class="question-text">
+                    <h3>Dự án được chia thành nhiều thư mục: data/, models/, widgets/, ui/. Hãy giải thích vai trò từng thư mục và lý do tách như vậy.</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Mỗi thư mục có một "nhiệm vụ" riêng, giống như chia phòng ban trong công ty:</p>
+                        <ul>
+                            <li><strong>data/</strong> — "Phòng lưu trữ": chứa file dữ liệu JSON (sản phẩm, tài khoản, lịch sử) và code đọc/ghi file</li>
+                            <li><strong>models/</strong> — "Phòng xử lý": chứa logic nghiệp vụ (thêm/sửa/xóa sản phẩm, tạo mã hàng...)</li>
+                            <li><strong>widgets/</strong> — "Phòng giao tiếp": code xử lý tương tác giao diện (khi bấm nút, nhập liệu...)</li>
+                            <li><strong>ui/</strong> — "Phòng thiết kế": chứa file giao diện .ui từ Qt Designer và hình ảnh</li>
+                        </ul>
+                        <p>Tách ra như vậy giúp code <strong>gọn gàng, dễ tìm, dễ sửa</strong>. Khi muốn sửa giao diện thì vào <code>ui/</code>, sửa logic thì vào <code>models/</code> — không bị rối.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════ PHẦN 2 ════════ -->
+        <div class="section-header section-green">
+            <div class="section-icon">🔐</div>
+            <div>
+                <h2>Phần 2: Đăng Ký / Đăng Nhập</h2>
+                <p>Câu 5 – 8</p>
+            </div>
+        </div>
+
+        <!-- CÂU 5 -->
+        <div class="question-card q-green">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">05</div>
+                <div class="question-text">
+                    <h3>Khi mở ứng dụng lần đầu tiên, người dùng cần làm gì để vào được trang chủ? Mô tả quy trình từ đầu đến cuối.</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Quy trình gồm các bước:</p>
+                        <ul>
+                            <li><strong>Bước 1:</strong> Mở app → Hiện màn hình Đăng nhập</li>
+                            <li><strong>Bước 2:</strong> Chưa có tài khoản → Bấm nút "Đăng ký"</li>
+                            <li><strong>Bước 3:</strong> Nhập tên đăng nhập + mật khẩu + xác nhận mật khẩu → Bấm "Đăng ký"</li>
+                            <li><strong>Bước 4:</strong> Tạo thành công → App tự quay lại Đăng nhập và điền sẵn tên vừa tạo</li>
+                            <li><strong>Bước 5:</strong> Nhập mật khẩu → Bấm "Đăng nhập" → Vào Trang chủ</li>
+                        </ul>
+                        <p>Nói gọn: <strong>Đăng ký trước → Đăng nhập sau → Vào trang chủ.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 6 -->
+        <div class="question-card q-green">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">06</div>
+                <div class="question-text">
+                    <h3>Mật khẩu người dùng được lưu trữ như thế nào? Nếu ai đó mở file accounts.json, họ có đọc được mật khẩu gốc không?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>Không đọc được.</strong> Mật khẩu được mã hóa bằng thuật toán <strong>SHA-256</strong> trước khi lưu vào file.</p>
+                        <p>Ví dụ: mật khẩu <code>"abc123"</code> sẽ biến thành chuỗi ký tự dài loằng ngoằng kiểu <code>"6ca13d52ca..."</code>. Đây là mã hóa <strong>một chiều</strong> — nghĩa là chỉ có thể biến mật khẩu thành chuỗi mã, chứ không thể làm ngược lại (từ chuỗi mã suy ra mật khẩu).</p>
+                        <p>Khi đăng nhập, app sẽ mã hóa mật khẩu vừa nhập rồi <strong>so sánh 2 chuỗi mã</strong> với nhau, chứ không so sánh mật khẩu gốc.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 7 -->
+        <div class="question-card q-green">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">07</div>
+                <div class="question-text">
+                    <h3>Khi đăng ký tài khoản, ứng dụng kiểm tra những điều kiện gì? Nếu người dùng nhập sai hoặc thiếu thông tin thì sao?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Ứng dụng kiểm tra <strong>5 điều kiện</strong> trước khi cho đăng ký:</p>
+                        <ul>
+                            <li>Không được để trống bất kỳ ô nào</li>
+                            <li>Tên đăng nhập phải có ít nhất <strong>3 ký tự</strong></li>
+                            <li>Mật khẩu phải có ít nhất <strong>3 ký tự</strong></li>
+                            <li>Ô "Xác nhận mật khẩu" phải <strong>khớp</strong> với ô mật khẩu</li>
+                            <li>Tên đăng nhập <strong>chưa ai dùng</strong> (chưa tồn tại trong hệ thống)</li>
+                        </ul>
+                        <p>Nếu vi phạm bất kỳ điều kiện nào, app sẽ hiện <strong>hộp thoại cảnh báo</strong> nói rõ lỗi gì, và không cho đăng ký cho đến khi sửa đúng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 8 -->
+        <div class="question-card q-green">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">08</div>
+                <div class="question-text">
+                    <h3>Người dùng có thể đăng xuất không? Khi đăng xuất thì chuyện gì xảy ra với dữ liệu và giao diện?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>Có.</strong> Ở thanh menu bên trái có nút "Đăng xuất".</p>
+                        <p>Khi bấm đăng xuất:</p>
+                        <ul>
+                            <li>App quay về màn hình <strong>Đăng nhập</strong></li>
+                            <li>Các ô nhập tên và mật khẩu được <strong>xóa sạch</strong> (để người khác đăng nhập)</li>
+                            <li>Trang chủ cũ bị <strong>hủy bỏ khỏi bộ nhớ</strong> — giống như đóng hoàn toàn phiên làm việc</li>
+                            <li>Dữ liệu hải sản và lịch sử <strong>vẫn còn nguyên</strong> trong file JSON — không bị mất</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════ PHẦN 3 ════════ -->
+        <div class="section-header section-amber">
+            <div class="section-icon">📋</div>
+            <div>
+                <h2>Phần 3: Quản Lý Sản Phẩm</h2>
+                <p>Câu 9 – 14</p>
+            </div>
+        </div>
+
+        <!-- CÂU 9 -->
+        <div class="question-card q-amber">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">09</div>
+                <div class="question-text">
+                    <h3>Hãy mô tả quy trình thêm một sản phẩm hải sản mới vào kho. Cần nhập những thông tin gì?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Vào trang <strong>Quản lý sản phẩm</strong>, điền vào form nhập liệu:</p>
+                        <ul>
+                            <li><strong>Tên hải sản:</strong> ví dụ "Tôm Sú loại 1"</li>
+                            <li><strong>Phân loại:</strong> chọn từ danh sách (Tôm, Cá, Mực, Khác)</li>
+                            <li><strong>Số lượng:</strong> nhập số Kg cần nhập kho</li>
+                            <li><strong>Hình ảnh:</strong> bấm nút chọn ảnh từ máy tính (không bắt buộc)</li>
+                        </ul>
+                        <p>Sau đó bấm nút <strong>"Thêm"</strong>. Hệ thống sẽ tự tạo mã hàng dạng <code>HS12345</code> và hiển thị sản phẩm mới trên bảng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 10 -->
+        <div class="question-card q-amber">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">10</div>
+                <div class="question-text">
+                    <h3>Nếu thêm một sản phẩm có tên trùng với sản phẩm đã có trong kho, chuyện gì xảy ra? Tại sao thiết kế như vậy?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>App sẽ <strong>không tạo thêm sản phẩm mới</strong>, mà tự động <strong>cộng dồn số lượng</strong> vào sản phẩm đã có.</p>
+                        <p>Ví dụ: kho đang có 100kg "Tôm Sú". Nếu nhập thêm "Tôm Sú" 50kg → tồn kho thành 150kg. So sánh tên <strong>không phân biệt chữ hoa/thường</strong> ("tôm sú" và "Tôm Sú" coi là giống nhau).</p>
+                        <p><strong>Lý do:</strong> trong thực tế, mỗi ngày cửa hàng có thể nhập hàng nhiều lần. Nếu tạo mới mỗi lần thì bảng sẽ có hàng chục dòng "Tôm Sú" — rất rối. Cộng dồn giúp dữ liệu gọn và chính xác hơn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 11 -->
+        <div class="question-card q-amber">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">11</div>
+                <div class="question-text">
+                    <h3>Mã hàng hóa (ví dụ HS10002) được tạo ra bằng cách nào? Có thể bị trùng không và xử lý trùng mã ra sao?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Mã hàng được tạo <strong>tự động ngẫu nhiên</strong>, gồm chữ <code>HS</code> + một số ngẫu nhiên từ 1000 đến 99999. Ví dụ: <code>HS54321</code>.</p>
+                        <p>Về việc trùng: hệ thống có cơ chế <strong>kiểm tra</strong> — sau khi tạo mã, nó sẽ so sánh với tất cả mã đã có. Nếu trùng, nó <strong>tạo lại mã mới</strong> cho đến khi ra mã chưa ai dùng.</p>
+                        <p>Người dùng <strong>không cần tự đặt mã</strong> — app làm tự động, nên không sợ nhập nhầm hay trùng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 12 -->
+        <div class="question-card q-amber">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">12</div>
+                <div class="question-text">
+                    <h3>Để sửa thông tin một sản phẩm, người dùng thao tác như thế nào? Những thông tin nào được phép chỉnh sửa?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Thao tác sửa gồm 3 bước:</p>
+                        <ul>
+                            <li><strong>Bước 1:</strong> Click vào dòng sản phẩm trên bảng → Thông tin sẽ tự động điền lên form nhập liệu phía trên</li>
+                            <li><strong>Bước 2:</strong> Chỉnh sửa thông tin muốn thay đổi trên form</li>
+                            <li><strong>Bước 3:</strong> Bấm nút <strong>"Sửa"</strong> để lưu</li>
+                        </ul>
+                        <p>Được phép sửa: <strong>Tên, Phân loại, Số lượng, Hình ảnh</strong>. Riêng <strong>Mã hàng không đổi</strong> — vì nó là "căn cước" duy nhất của sản phẩm.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 13 -->
+        <div class="question-card q-amber">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">13</div>
+                <div class="question-text">
+                    <h3>Khi xóa sản phẩm, ứng dụng có hỏi xác nhận không? Tại sao cần xác nhận trước khi xóa?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>Có.</strong> Khi bấm "Xóa", hệ thống sẽ hiện hộp thoại hỏi: <em>"Bạn có chắc chắn muốn xóa?"</em> với 2 lựa chọn Yes/No.</p>
+                        <p><strong>Lý do cần xác nhận:</strong></p>
+                        <ul>
+                            <li>Tránh xóa nhầm do bấm lộn (vô tình click nhầm nút)</li>
+                            <li>Dữ liệu kho liên quan đến tiền bạc, hàng hóa — xóa sai là mất thông tin</li>
+                            <li>Vì dùng JSON nên <strong>không có nút "hoàn tác"</strong> — xóa rồi là mất, không lấy lại được (trừ khi có backup)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 14 -->
+        <div class="question-card q-amber">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">14</div>
+                <div class="question-text">
+                    <h3>Hình ảnh sản phẩm hiển thị ở đâu trên giao diện? Nếu sản phẩm không có ảnh thì hiển thị gì?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Hình ảnh hiển thị ở <strong>2 chỗ</strong>:</p>
+                        <ul>
+                            <li><strong>Cột đầu tiên của bảng:</strong> mỗi sản phẩm có ảnh nhỏ (icon 80×80 pixel) để nhận diện nhanh</li>
+                            <li><strong>Ô preview trên form nhập liệu:</strong> khi chọn ảnh mới hoặc click vào sản phẩm, ảnh hiện lên ở đây</li>
+                        </ul>
+                        <p>Nếu sản phẩm <strong>không có ảnh</strong> hoặc file ảnh bị mất, bảng sẽ hiện chữ <strong>"Không ảnh"</strong> thay thế. Ô preview sẽ hiện chữ <strong>"Ảnh"</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════ PHẦN 4 ════════ -->
+        <div class="section-header section-rose">
+            <div class="section-icon">📦</div>
+            <div>
+                <h2>Phần 4: Xuất Kho & Lịch Sử</h2>
+                <p>Câu 15 – 17</p>
+            </div>
+        </div>
+
+        <!-- CÂU 15 -->
+        <div class="question-card q-rose">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">15</div>
+                <div class="question-text">
+                    <h3>Mô tả cách thực hiện xuất kho một sản phẩm. Nếu số lượng xuất vượt quá tồn kho thì sao?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Ở cột cuối bảng, mỗi sản phẩm có nút <strong>"📦 Xuất Kho"</strong> màu cam.</p>
+                        <ul>
+                            <li>Bấm nút → Hiện hộp thoại yêu cầu nhập <strong>số Kg muốn xuất</strong></li>
+                            <li>Nhập số lượng → Bấm OK → Tồn kho tự động <strong>trừ đi</strong> số lượng vừa xuất</li>
+                        </ul>
+                        <p><strong>Bảo vệ vượt quá:</strong> hộp thoại nhập số lượng có <strong>giới hạn tối đa</strong> bằng đúng số lượng tồn kho hiện tại. Ví dụ tồn 50kg thì chỉ được nhập tối đa 50. Nếu tồn kho = 0, app hiện cảnh báo <strong>"Hết hàng"</strong> và không cho xuất.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 16 -->
+        <div class="question-card q-rose">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">16</div>
+                <div class="question-text">
+                    <h3>Mọi thao tác nhập/xuất kho có được ghi lại không? Xem lịch sử ở đâu và thông tin gồm những gì?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>Có, mọi thao tác đều được ghi lại tự động.</strong> Bao gồm: nhập hàng mới, cộng dồn, sửa thông tin, xóa sản phẩm, và xuất kho.</p>
+                        <p>Xem lịch sử ở <strong>Trang chủ</strong> — có danh sách hiển thị các hoạt động gần đây.</p>
+                        <p>Mỗi dòng lịch sử bao gồm:</p>
+                        <ul>
+                            <li>📌 Biểu tượng đánh dấu</li>
+                            <li><strong>Thời gian:</strong> ngày/tháng, giờ:phút (lúc thao tác)</li>
+                            <li><strong>Mô tả:</strong> hành động gì, sản phẩm nào, bao nhiêu Kg, mã hàng gì</li>
+                        </ul>
+                        <p>Ví dụ: <code>📌 [04/07 18:51] Xuất kho 100 Kg Tôm Sú (Mã: HS10002). Tồn kho còn: 100 Kg</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 17 -->
+        <div class="question-card q-rose">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">17</div>
+                <div class="question-text">
+                    <h3>Nếu tắt ứng dụng rồi mở lại, lịch sử hoạt động có còn không? Dữ liệu được lưu ở đâu?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>Có, lịch sử vẫn còn nguyên.</strong></p>
+                        <p>Vì mỗi lần có thao tác mới, app đều <strong>ghi ngay vào file</strong> <code>data/history.json</code>. File này nằm trên ổ cứng, nên dù tắt máy rồi bật lại thì dữ liệu vẫn còn.</p>
+                        <p>Khi đăng nhập lại, app sẽ <strong>đọc file này</strong> và hiển thị lại toàn bộ lịch sử lên giao diện. Dòng mới nhất luôn nằm ở <strong>đầu danh sách</strong> để dễ theo dõi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════ PHẦN 5 ════════ -->
+        <div class="section-header section-violet">
+            <div class="section-icon">🚀</div>
+            <div>
+                <h2>Phần 5: Giao Diện & Định Hướng</h2>
+                <p>Câu 18 – 20</p>
+            </div>
+        </div>
+
+        <!-- CÂU 18 -->
+        <div class="question-card q-violet">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">18</div>
+                <div class="question-text">
+                    <h3>Ứng dụng có bao nhiêu trang chính? Chuyển đổi giữa các trang bằng cách nào?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Tổng cộng có <strong>5 màn hình</strong>:</p>
+                        <ul>
+                            <li><strong>Đăng nhập</strong> và <strong>Đăng ký</strong> — 2 màn hình ở bước xác thực</li>
+                            <li><strong>Trang chủ</strong> — tổng quan, xem lịch sử gần đây, banner hệ thống</li>
+                            <li><strong>Quản lý sản phẩm</strong> — bảng danh sách + form thêm/sửa/xóa</li>
+                            <li><strong>Lịch sử hoạt động</strong> — xem toàn bộ nhật ký</li>
+                        </ul>
+                        <p>Chuyển trang bằng <strong>thanh menu dọc bên trái</strong> (sidebar). App dùng kỹ thuật <strong>QStackedWidget</strong> — tưởng tượng như một chồng giấy, mỗi lúc chỉ hiện 1 trang ở trên cùng, bấm menu thì "lật" sang trang khác, tất cả trong <strong>cùng 1 cửa sổ</strong> duy nhất.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 19 -->
+        <div class="question-card q-violet">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">19</div>
+                <div class="question-text">
+                    <h3>Ứng dụng hiện tại còn hạn chế gì? Nếu có thêm thời gian, sẽ bổ sung tính năng nào đầu tiên?</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p>Một số hạn chế có thể nhận ra:</p>
+                        <ul>
+                            <li><strong>Chưa phân quyền:</strong> tất cả ai đăng nhập đều có quyền như nhau (không có admin / nhân viên)</li>
+                            <li><strong>Chưa có tìm kiếm/lọc:</strong> khi có nhiều sản phẩm, phải cuộn bảng thủ công để tìm</li>
+                            <li><strong>Chưa có thống kê/báo cáo:</strong> chưa biết tháng này nhập/xuất bao nhiêu, mặt hàng nào bán chạy</li>
+                            <li><strong>Dùng JSON:</strong> khi dữ liệu lớn sẽ chậm, nên nâng lên SQLite hoặc cơ sở dữ liệu</li>
+                            <li><strong>Chưa có sao lưu:</strong> nếu file bị xóa nhầm thì mất hết dữ liệu</li>
+                        </ul>
+                        <p>Tính năng nên bổ sung đầu tiên tùy suy nghĩ mỗi người — nhưng <strong>tìm kiếm/lọc</strong> và <strong>thống kê</strong> thường là cần thiết nhất.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 20 -->
+        <div class="question-card q-violet">
+            <div class="question-header" onclick="toggleCard(this)">
+                <div class="question-number">20</div>
+                <div class="question-text">
+                    <h3>Kịch bản thực tế: Buổi sáng cửa hàng nhập 50kg Tôm Sú, buổi chiều bán 20kg. Hãy mô tả từng bước thao tác trên app và dữ liệu thay đổi ra sao.</h3>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">💡 Gợi ý trả lời</div>
+                    <div class="answer-body">
+                        <p><strong>🌅 Buổi sáng — Nhập hàng:</strong></p>
+                        <ul>
+                            <li>Đăng nhập vào hệ thống</li>
+                            <li>Vào trang Quản lý → Nhập tên "Tôm Sú", phân loại "Tôm", số lượng 50 → Bấm "Thêm"</li>
+                            <li>Nếu "Tôm Sú" đã có sẵn trong kho (ví dụ đang có 100kg) → hệ thống <strong>cộng dồn</strong> thành 150kg</li>
+                            <li>Nếu chưa có → tạo mới sản phẩm "Tôm Sú" với mã <code>HSxxxxx</code> và tồn kho = 50kg</li>
+                            <li>Lịch sử ghi: <em>"Cộng dồn kho: Tôm Sú (+50 Kg)"</em></li>
+                        </ul>
+                        <p><strong>🌇 Buổi chiều — Bán hàng (xuất kho):</strong></p>
+                        <ul>
+                            <li>Tìm dòng "Tôm Sú" trên bảng → Bấm nút "📦 Xuất Kho"</li>
+                            <li>Nhập số lượng: 20 → Bấm OK</li>
+                            <li>Tồn kho giảm từ 150kg xuống <strong>130kg</strong></li>
+                            <li>Lịch sử ghi: <em>"Xuất kho 20 Kg Tôm Sú. Tồn kho còn lại: 130 Kg"</em></li>
+                        </ul>
+                        <p>→ Cả hai thao tác đều được ghi lại kèm <strong>ngày giờ cụ thể</strong>, giúp đối soát cuối ngày dễ dàng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════ TIP BOXES ════════ -->
+        <div class="tip-box" style="margin-top: 50px;">
+            <h3>💡 Mẹo cho giám khảo</h3>
+            <p>Nên yêu cầu <strong>demo trực tiếp</strong> các câu 9, 10, 15, 20 để kiểm chứng học sinh thực sự hiểu sản phẩm mình làm hay chỉ đọc thuộc. Có thể hỏi thêm câu phụ dựa trên câu trả lời.</p>
+        </div>
+
+        <div class="tip-box" style="margin-top: 16px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(99, 102, 241, 0.04)); border-color: rgba(56, 189, 248, 0.2);">
+            <h3 style="color: var(--accent-blue);">📝 Ghi chú</h3>
+            <p>Bộ câu hỏi tập trung đánh giá <strong>năng lực hiểu sản phẩm</strong> — chức năng, cách dùng, thiết kế và định hướng. Không yêu cầu giải thích từng dòng code.</p>
+        </div>
+
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="footer">
+        <p>Dự án SPCK — Quản Lý Kho Hải Sản · Python · PyQt6 · Qt Designer</p>
+    </footer>
+
+    <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+    <script>
+        function toggleCard(header) {
+            const card = header.closest('.question-card');
+            card.classList.toggle('open');
+        }
+
+        let allExpanded = false;
+        function toggleAll() {
+            allExpanded = !allExpanded;
+            const cards = document.querySelectorAll('.question-card');
+            const btn = document.querySelector('.btn-expand-all');
+            
+            cards.forEach(card => {
+                if (allExpanded) {
+                    card.classList.add('open');
+                } else {
+                    card.classList.remove('open');
+                }
+            });
+
+            btn.textContent = allExpanded ? '📕 Đóng tất cả đáp án' : '📖 Mở tất cả đáp án';
+        }
+    </script>
+</body>
+</html>

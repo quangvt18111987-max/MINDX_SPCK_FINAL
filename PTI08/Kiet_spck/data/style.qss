@@ -1,0 +1,194 @@
+/* Thiết lập Font chữ toàn cục */
+* {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Nền của Window chính */
+QMainWindow, QWidget#centralwidget {
+    background-color: #fafafa;
+}
+
+/* SIDEBAR: Thanh điều hướng bên trái */
+QFrame#sidebar {
+    background-color: #f2d5a9;
+    border-radius: 20px;
+    margin: 10px;
+}
+
+/* Logo Sidebar */
+QLabel#label_logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: #e7514c;
+    padding: 10px;
+}
+
+/* Các nút trong Sidebar */
+QFrame#sidebar QPushButton {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #8397b3;
+    background-color: transparent;
+    border-radius: 12px;
+    border: none;
+    margin: 4px 10px;
+}
+QFrame#sidebar QPushButton:hover, QFrame#sidebar QPushButton:checked {
+    background-color: #e7514c;
+    color: #ffffff;
+}
+
+/* Nút Đăng xuất */
+QPushButton#btnNavLogout {
+    color: #e7514c;
+}
+QPushButton#btnNavLogout:hover {
+    background-color: #e7514c;
+    color: #ffffff;
+}
+
+/* TIÊU ĐỀ CÁC TRANG */
+QLabel#label_home_title, QLabel#labelSettings, QLabel#labelAboutTitle, QLabel#lblReadTitle {
+    font-size: 28px;
+    font-weight: 900;
+    color: #e7514c;
+}
+
+/* THỐNG KÊ (Stats) */
+QLabel#lblStats {
+    font-size: 16px;
+    font-weight: bold;
+    color: #688c45;
+    background-color: #ebcd54;
+    padding: 8px 16px;
+    border-radius: 16px;
+}
+
+/* NÚT ACTION (Trang chủ) */
+QPushButton#btnAddProduct {
+    background-color: #e7514c;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+}
+QPushButton#btnAddProduct:hover { background-color: #c9403a; }
+
+QPushButton#btnEditProduct {
+    background-color: #ebcd54;
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+}
+QPushButton#btnEditProduct:hover { background-color: #d6b840; }
+
+QPushButton#btnDeleteProduct {
+    background-color: transparent;
+    color: #e7514c;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 12px;
+    border: 2px solid #e7514c;
+}
+QPushButton#btnDeleteProduct:hover {
+    background-color: #fce8e8;
+}
+
+/* SCROLL AREA (Chứa truyện) */
+QScrollArea#scrollArea {
+    border: none;
+    background-color: transparent;
+}
+QWidget#scrollAreaWidgetContents {
+    background-color: transparent;
+}
+
+/* TRANG ĐỌC TRUYỆN */
+QPushButton#btnBackToHome {
+    background-color: #8397b3;
+    color: white;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: none;
+}
+QPushButton#btnBackToHome:hover { background-color: #687994; }
+
+QTextBrowser#txtContent {
+    background-color: #ffffff;
+    color: #333333;
+    padding: 30px;
+    font-size: 18px;
+    line-height: 1.8;
+    border: 2px solid #f2d5a9;
+    border-radius: 20px;
+}
+
+/* TRANG CÀI ĐẶT */
+QLabel#labelTheme, QLabel#labelFontSize, QLabel#labelFontColor {
+    font-size: 16px;
+    font-weight: bold;
+    color: #8397b3;
+    margin-top: 10px;
+}
+QComboBox {
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 15px;
+    padding: 10px;
+    border: 2px solid #8397b3;
+    border-radius: 10px;
+    min-width: 250px;
+}
+QComboBox:focus { border: 2px solid #ebcd54; }
+
+QPushButton#btnSaveSettings {
+    background-color: #e7514c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    margin-top: 20px;
+}
+QPushButton#btnSaveSettings:hover { background-color: #c9403a; }
+
+/* TRANG GIỚI THIỆU */
+QTextBrowser#txtAbout {
+    background-color: #ffffff;
+    color: #333333;
+    padding: 20px;
+    font-size: 16px;
+    border: 2px solid #f2d5a9;
+    border-radius: 20px;
+}
+
+/* DYNAMIC SETTINGS */
+
+        QWidget, QLabel, QPushButton, QLineEdit, QTextEdit, QComboBox { font-size: 26px; }
+        QMainWindow, QWidget#centralwidget, QWidget#pageHome, QWidget#pageReading, QWidget#pageSettings, QWidget#pageAbout { background-color: #fafafa; color: #333333; }
+        QFrame#sidebar { background-color: #f2d5a9; min-width: 427px; max-width: 427px; }
+        QScrollArea QWidget { background-color: transparent; }
+        QLineEdit, QTextEdit, QComboBox { background-color: #ffffff; color: #333333; border: 1px solid #45475a; }
+        QComboBox QAbstractItemView { background-color: #ffffff; color: #333333; selection-background-color: #8397b3; selection-color: white; outline: none; }
+        QComboBox QAbstractItemView::item { color: #333333; padding: 8px; font-size: 26px; }
+        QComboBox QAbstractItemView::item:selected { background-color: #8397b3; color: white; }
+        QLabel { color: #333333; }
+        QLabel#label_home_title, QLabel#labelSettings, QLabel#labelAboutTitle, QLabel#lblReadTitle, QLabel#label_logo { color: #8397b3; font-size: 38px; font-weight: bold; }
+        QLabel#labelTheme, QLabel#labelFontSize, QLabel#labelFontColor { color: #8397b3; font-weight: bold; min-height: 36px; }
+        QPushButton#btnAddProduct, QPushButton#btnSaveSettings { background-color: #8397b3; color: white; border: none; border-radius: 12px; font-size: 26px; padding: 10px; min-height: 41px; }
+        QPushButton#btnEditProduct, QPushButton#btnDeleteProduct, QLabel#lblStats { min-height: 41px; padding: 5px 15px; }
+        QFrame#sidebar QPushButton { color: #8397b3; font-size: 28px; font-weight: bold; }
+        QFrame#sidebar QPushButton:hover, QFrame#sidebar QPushButton:checked { background-color: #8397b3; color: white; }
+        QPushButton#btnNavLogout { color: #8397b3; font-size: 28px; font-weight: bold; }
+        QPushButton#btnNavLogout:hover { background-color: #8397b3; color: white; }
+        

@@ -1,0 +1,79 @@
+[
+    {
+        "ma_hang": "HS10002",
+        "ten": "Tôm Sú loại 1",
+        "phan_loai": "Tôm",
+        "so_luong": 100,
+        "hinh_anh": "ui/images/tom_su.png"
+    },
+    {
+        "ma_hang": "HS10003",
+        "ten": "Mực Ống Tươi",
+        "phan_loai": "Mực",
+        "so_luong": 56,
+        "hinh_anh": "ui/images/muc_ong.png"
+    },
+    {
+        "ma_hang": "HS10004",
+        "ten": "Mực Lá Đại Dương",
+        "phan_loai": "Mực",
+        "so_luong": 20,
+        "hinh_anh": "ui/images/muc_la.png"
+    },
+    {
+        "ma_hang": "HS10005",
+        "ten": "Cá Hồi Na Uy",
+        "phan_loai": "Cá",
+        "so_luong": 45,
+        "hinh_anh": "ui/images/ca_hoi.png"
+    },
+    {
+        "ma_hang": "HS10006",
+        "ten": "Cá Ngừ Đại Dương",
+        "phan_loai": "Cá",
+        "so_luong": 10,
+        "hinh_anh": "ui/images/ca_ngu.png"
+    },
+    {
+        "ma_hang": "HS10007",
+        "ten": "Cua Hoàng Đế",
+        "phan_loai": "Khác",
+        "so_luong": 5,
+        "hinh_anh": "ui/images/cua_hoang_de.png"
+    },
+    {
+        "ma_hang": "HS10008",
+        "ten": "Cua Biển Năm Căn",
+        "phan_loai": "Khác",
+        "so_luong": 25,
+        "hinh_anh": "ui/images/cua_bien.png"
+    },
+    {
+        "ma_hang": "HS10009",
+        "ten": "Bạch Tuộc Sữa",
+        "phan_loai": "Mực",
+        "so_luong": 40,
+        "hinh_anh": "ui/images/bach_tuoc.png"
+    },
+    {
+        "ma_hang": "HS10010",
+        "ten": "Ốc Hương Biển",
+        "phan_loai": "Khác",
+        "so_luong": 18,
+        "hinh_anh": "ui/images/oc_huong.png"
+    },
+    {
+        "ma_hang": "HS11450",
+        "ten": "Tôm Hùm Alaska",
+        "phan_loai": "Tôm",
+        "so_luong": 15,
+        "hinh_anh": "ui/images/tom_hum.png"
+    },
+    {
+        "ma_hang": "HS28755",
+        "ten": "Tôm Sú Cà Mau",
+        "phan_loai": "Tôm",
+        "so_luong": 90,
+        "hinh_anh": "ui/images/tom_su.png"
+    }
+]

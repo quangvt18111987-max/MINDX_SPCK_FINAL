@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "tenthuoc": "Paracetamol 500mg",
+    "nhomdieutri": "Giảm đau, hạ sốt",
+    "hansudung": "15/03/2028",
+    "dongia": 3000,
+    "khocon": 350,
+    "image": "ui/images/paracetamol.png",
+    "mota": "Thuốc giảm đau, hạ sốt thông dụng. Dùng cho người lớn và trẻ em trên 6 tuổi."
+  },
+  {
+    "id": 2,
+    "tenthuoc": "Amoxicillin 500mg",
+    "nhomdieutri": "Kháng sinh",
+    "hansudung": "20/11/2027",
+    "dongia": 8500,
+    "khocon": 120,
+    "image": "ui/images/amoxicillin.png",
+    "mota": "Kháng sinh nhóm penicillin, điều trị nhiễm khuẩn đường hô hấp, tiết niệu."
+  },
+  {
+    "id": 3,
+    "tenthuoc": "Vitamin C 1000mg",
+    "nhomdieutri": "Vitamin & khoáng chất",
+    "hansudung": "01/06/2029",
+    "dongia": 45000,
+    "khocon": 80,
+    "image": "ui/images/vitamin_c.png",
+    "mota": "Viên sủi bổ sung Vitamin C, tăng cường sức đề kháng, chống oxy hóa."
+  },
+  {
+    "id": 4,
+    "tenthuoc": "Omeprazol 20mg",
+    "nhomdieutri": "Tiêu hóa, dạ dày",
+    "hansudung": "10/08/2027",
+    "dongia": 12000,
+    "khocon": 95,
+    "image": "ui/images/omeprazol.png",
+    "mota": "Thuốc ức chế bơm proton, điều trị loét dạ dày, trào ngược dạ dày thực quản."
+  },
+  {
+    "id": 5,
+    "tenthuoc": "Cetirizine 10mg",
+    "nhomdieutri": "Dị ứng, miễn dịch",
+    "hansudung": "25/12/2027",
+    "dongia": 5500,
+    "khocon": 200,
+    "image": "ui/images/cetirizine.png",
+    "mota": "Thuốc kháng histamin H1, điều trị dị ứng, viêm mũi dị ứng, mề đay."
+  },
+  {
+    "id": 6,
+    "tenthuoc": "Ibuprofen 400mg",
+    "nhomdieutri": "Giảm đau, hạ sốt",
+    "hansudung": "30/09/2027",
+    "dongia": 7000,
+    "khocon": 150,
+    "image": "ui/images/ibuprofen.png",
+    "mota": "Thuốc chống viêm không steroid (NSAID), giảm đau, hạ sốt, chống viêm."
+  },
+  {
+    "id": 7,
+    "tenthuoc": "Metformin 500mg",
+    "nhomdieutri": "Tiểu đường",
+    "hansudung": "18/04/2028",
+    "dongia": 4500,
+    "khocon": 15,
+    "image": "ui/images/metformin.png",
+    "mota": "Thuốc điều trị đái tháo đường type 2, kiểm soát đường huyết."
+  },
+  {
+    "id": 8,
+    "tenthuoc": "Amlodipine 5mg",
+    "nhomdieutri": "Tim mạch, huyết áp",
+    "hansudung": "05/02/2028",
+    "dongia": 6000,
+    "khocon": 18,
+    "image": "ui/images/amlodipine.png",
+    "mota": "Thuốc chẹn kênh canxi, điều trị tăng huyết áp, đau thắt ngực."
+  },
+  {
+    "id": 9,
+    "tenthuoc": "Loratadine 10mg",
+    "nhomdieutri": "Dị ứng, miễn dịch",
+    "hansudung": "12/07/2028",
+    "dongia": 4000,
+    "khocon": 180,
+    "image": "ui/images/loratadine.png",
+    "mota": "Kháng histamin thế hệ 2, điều trị viêm mũi dị ứng, không gây buồn ngủ."
+  },
+  {
+    "id": 10,
+    "tenthuoc": "Dexamethasone 0.5mg",
+    "nhomdieutri": "Chống viêm",
+    "hansudung": "22/01/2027",
+    "dongia": 3500,
+    "khocon": 8,
+    "image": "ui/images/dexamethasone.png",
+    "mota": "Corticosteroid tổng hợp, chống viêm, ức chế miễn dịch, chống dị ứng nặng."
+  },
+  {
+    "id": 11,
+    "tenthuoc": "Azithromycin 250mg",
+    "nhomdieutri": "Kháng sinh",
+    "hansudung": "08/05/2027",
+    "dongia": 15000,
+    "khocon": 60,
+    "image": "ui/images/azithromycin.png",
+    "mota": "Kháng sinh nhóm macrolid, điều trị nhiễm khuẩn hô hấp, da, mô mềm."
+  },
+  {
+    "id": 12,
+    "tenthuoc": "Aspirin 81mg",
+    "nhomdieutri": "Tim mạch, huyết áp",
+    "hansudung": "14/10/2028",
+    "dongia": 5000,
+    "khocon": 250,
+    "image": "ui/images/aspirin.png",
+    "mota": "Thuốc chống kết tập tiểu cầu liều thấp, phòng ngừa nhồi máu cơ tim, đột quỵ."
+  },
+  {
+    "id": 13,
+    "tenthuoc": "Diclofenac 50mg",
+    "nhomdieutri": "Chống viêm",
+    "hansudung": "28/06/2027",
+    "dongia": 8000,
+    "khocon": 10,
+    "image": "ui/images/diclofenac.png",
+    "mota": "NSAID mạnh, giảm đau chống viêm trong viêm khớp, chấn thương, đau sau phẫu thuật."
+  },
+  {
+    "id": 14,
+    "tenthuoc": "Ciprofloxacin 500mg",
+    "nhomdieutri": "Kháng sinh",
+    "hansudung": "03/11/2027",
+    "dongia": 12000,
+    "khocon": 5,
+    "image": "ui/images/ciprofloxacin.png",
+    "mota": "Kháng sinh nhóm fluoroquinolon, điều trị nhiễm khuẩn tiết niệu, tiêu hóa."
+  },
+  {
+    "id": 15,
+    "tenthuoc": "Loperamide 2mg",
+    "nhomdieutri": "Tiêu chảy",
+    "hansudung": "19/09/2027",
+    "dongia": 6500,
+    "khocon": 75,
+    "image": "ui/images/loperamide.png",
+    "mota": "Thuốc cầm tiêu chảy cấp, giảm nhu động ruột, giảm tiết dịch ruột."
+  }
+]

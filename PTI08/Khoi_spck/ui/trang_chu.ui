@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Trang Chủ - Quản Lý Hải Sản</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow { background-color: #1e1e2e; }
+QWidget { font-family: 'Segoe UI', Arial, sans-serif; color: #cdd6f4; font-size: 15px; }
+#sidebarFrame { background-color: #11111b; border-right: 2px solid #313244; }
+#sidebarFrame QPushButton { background-color: transparent; color: #a6adc8; text-align: left; padding: 15px 20px; border: none; border-radius: 8px; font-weight: bold; }
+#sidebarFrame QPushButton:hover { background-color: #313244; color: #89b4fa; }
+#sidebarFrame QPushButton:checked { background-color: #89b4fa; color: #11111b; }
+QLabel#titleLabel { font-size: 32px; font-weight: bold; color: #89b4fa; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>250</width>
+        <height>0</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QLabel" name="logoLabel">
+         <property name="styleSheet">
+          <string>font-size: 22px; font-weight: bold; color: #89dceb; padding: 20px 0;</string>
+         </property>
+         <property name="text">
+          <string>🐟 Hải Sản Manager</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavHome">
+         <property name="text">
+          <string>🏠 Trang Chủ</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavProducts">
+         <property name="text">
+          <string>🦐 Quản Lý Hải Sản</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavInventory">
+         <property name="text">
+          <string>🕒 Lịch Sử Hoạt Động</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavLogout">
+         <property name="styleSheet">
+          <string>color: #f38ba8;</string>
+         </property>
+         <property name="text">
+          <string>🚪 Đăng Xuất</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <widget class="QWidget" name="pageHome">
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <property name="leftMargin">
+         <number>40</number>
+        </property>
+        <property name="topMargin">
+         <number>40</number>
+        </property>
+        <property name="rightMargin">
+         <number>40</number>
+        </property>
+        <property name="bottomMargin">
+         <number>40</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="titleLabel">
+          <property name="text">
+           <string>TỔNG QUAN HỆ THỐNG</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblWelcome">
+          <property name="styleSheet">
+           <string>font-size: 16px; color: #a6adc8;</string>
+          </property>
+          <property name="text">
+           <string>Chào mừng bạn đã đăng nhập thành công. Khám phá kho dữ liệu với hình ảnh sống động mới nhất.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblBanner">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>550</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string>background-color: #313244; border-radius: 12px; margin-top: 15px;</string>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      
+      <widget class="QWidget" name="pageProducts">
+       <layout class="QVBoxLayout" name="verticalLayout_ProductsPlaceholder">
+        <item>
+         <widget class="QLabel" name="lblPlaceholder">
+          <property name="styleSheet">
+           <string>color: #a6adc8; font-style: italic;</string>
+          </property>
+          <property name="text">
+           <string>Khu vực hiển thị nội dung Quản Lý Sản Phẩm</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+      <widget class="QWidget" name="pageInventory">
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <property name="leftMargin">
+         <number>40</number>
+        </property>
+        <property name="topMargin">
+         <number>40</number>
+        </property>
+        <property name="rightMargin">
+         <number>40</number>
+        </property>
+        <property name="bottomMargin">
+         <number>40</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblListTitle">
+          <property name="styleSheet">
+           <string>font-weight: bold; color: #89b4fa; margin-bottom: 10px; font-size: 24px;</string>
+          </property>
+          <property name="text">
+           <string>📋 Lịch Sử Hoạt Động Của Hệ Thống</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QListWidget" name="listRecentActivities">
+          <property name="styleSheet">
+           <string>QListWidget { background-color: #313244; border: 1px solid #45475a; border-radius: 8px; padding: 10px; color: #cdd6f4; font-size: 15px; } QListWidget::item { padding: 12px; border-bottom: 1px solid #45475a; } QListWidget::item:hover { background-color: #45475a; color: #89b4fa; }</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

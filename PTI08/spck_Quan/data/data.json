@@ -1,0 +1,74 @@
+[
+    {
+        "ma_so": 1,
+        "ten": "Nguyễn Văn Tùng",
+        "ngay_nhap_hoc": "Tháng 7 2021",
+        "anh": "ui/images/avatar_1.png",
+        "cap_dai": "Đai Vàng",
+        "so_dien_thoai": "0912338860"
+    },
+    {
+        "ma_so": 2,
+        "ten": "Trần Thị Hoa",
+        "ngay_nhap_hoc": "Tháng 11 2022",
+        "anh": "ui/images/avatar_2.png",
+        "cap_dai": "Đai Trắng",
+        "so_dien_thoai": "0912948292"
+    },
+    {
+        "ma_so": 3,
+        "ten": "Lê Minh Cường",
+        "ngay_nhap_hoc": "Tháng 9 2020",
+        "anh": "ui/images/avatar_3.png",
+        "cap_dai": "Đai Đen",
+        "so_dien_thoai": "0912672220"
+    },
+    {
+        "ma_so": 4,
+        "ten": "Phạm Quỳnh Như",
+        "ngay_nhap_hoc": "Tháng 7 2023",
+        "anh": "ui/images/avatar_4.png",
+        "cap_dai": "Đai Đỏ",
+        "so_dien_thoai": "0912677030"
+    },
+    {
+        "ma_so": 5,
+        "ten": "Hoàng Trọng Nghĩa",
+        "ngay_nhap_hoc": "Tháng 6 2022",
+        "anh": "ui/images/avatar_5.png",
+        "cap_dai": "Đai Đen",
+        "so_dien_thoai": "0912274711"
+    },
+    {
+        "ma_so": 6,
+        "ten": "Đặng Xuân Hải",
+        "ngay_nhap_hoc": "Tháng 10 2021",
+        "anh": "ui/images/avatar_6.png",
+        "cap_dai": "Đai Vàng",
+        "so_dien_thoai": "0912612570"
+    },
+    {
+        "ma_so": 7,
+        "ten": "Vũ Thu Thủy",
+        "ngay_nhap_hoc": "Tháng 8 2021",
+        "anh": "ui/images/avatar_7.png",
+        "cap_dai": "Đai Đỏ",
+        "so_dien_thoai": "0912600924"
+    },
+    {
+        "ma_so": 8,
+        "ten": "Phan Đình Phùng",
+        "ngay_nhap_hoc": "Tháng 1 2024",
+        "anh": "ui/images/avatar_8.png",
+        "cap_dai": "Đai Đỏ",
+        "so_dien_thoai": "0912444848"
+    },
+    {
+        "ma_so": 9,
+        "ten": "Hoàng Nam Hạo",
+        "ngay_nhap_hoc": "Jul 2025",
+        "anh": "",
+        "cap_dai": "Đai Xanh Lá",
+        "so_dien_thoai": "0956444543"
+    }
+]

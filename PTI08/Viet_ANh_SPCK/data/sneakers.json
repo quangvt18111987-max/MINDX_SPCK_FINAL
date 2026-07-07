@@ -1,0 +1,101 @@
+[
+    {
+        "ma": "SNK001",
+        "ten": "Nike Air Max 1 Red/White",
+        "hang": "Nike",
+        "size": "42",
+        "nam": "2023",
+        "tinhtrang": "New",
+        "soluong": 12,
+        "gia": 3500000,
+        "image_path": "ui\\images\\nike_air_max_1_1783133288038.png"
+    },
+    {
+        "ma": "SNK002",
+        "ten": "Air Jordan 1 High Chicago",
+        "hang": "Jordan",
+        "size": "41",
+        "nam": "2015",
+        "tinhtrang": "Used",
+        "soluong": 5,
+        "gia": 12000000,
+        "image_path": "ui\\images\\air_jordan_1_chicago_1783133296881.png"
+    },
+    {
+        "ma": "SNK003",
+        "ten": "Yeezy Boost 350 V2 Zebra",
+        "hang": "Yeezy",
+        "size": "43",
+        "nam": "2017",
+        "tinhtrang": "New",
+        "soluong": 8,
+        "gia": 6500000,
+        "image_path": "ui\\images\\yeezy_boost_350_zebra_1783133305649.png"
+    },
+    {
+        "ma": "SNK004",
+        "ten": "Adidas Ultraboost Core Black",
+        "hang": "Adidas",
+        "size": "42.5",
+        "nam": "2022",
+        "tinhtrang": "New",
+        "soluong": 20,
+        "gia": 3000000,
+        "image_path": "ui\\images\\adidas_ultraboost_black_1783133314089.png"
+    },
+    {
+        "ma": "SNK005",
+        "ten": "New Balance 550 White Green",
+        "hang": "New Balance",
+        "size": "40",
+        "nam": "2021",
+        "tinhtrang": "New",
+        "soluong": 15,
+        "gia": 4000000,
+        "image_path": "ui\\images\\new_balance_550_green_1783133323294.png"
+    },
+    {
+        "ma": "SNK006",
+        "ten": "Puma RS-X Toys",
+        "hang": "Puma",
+        "size": "44",
+        "nam": "2020",
+        "tinhtrang": "Used",
+        "soluong": 3,
+        "gia": 1500000,
+        "image_path": "ui\\images\\puma_rs_x_toys_1783133331596.png"
+    },
+    {
+        "ma": "SNK007",
+        "ten": "Nike Dunk Low Panda",
+        "hang": "Nike",
+        "size": "39",
+        "nam": "2021",
+        "tinhtrang": "New",
+        "soluong": 25,
+        "gia": 3200000,
+        "image_path": "ui\\images\\nike_dunk_low_panda_1783133340182.png"
+    },
+    {
+        "ma": "SNK008",
+        "ten": "Air Jordan 4 Retro Bred",
+        "hang": "Jordan",
+        "size": "43",
+        "nam": "2019",
+        "tinhtrang": "Used",
+        "soluong": 2,
+        "gia": 8500000,
+        "image_path": "ui\\images\\air_jordan_4_bred_1783133348874.png"
+    },
+    {
+        "ma": "SNK009",
+        "ten": "Asics Gel-Lyte III Salmon Toe",
+        "hang": "Tất cả các hãng",
+        "size": "41",
+        "nam": "2011",
+        "tinhtrang": "New",
+        "soluong": 1,
+        "gia": 25000000,
+        "image_path": "ui\\images\\asics_gel_lyte_iii_1783133361873.png"
+    }
+]

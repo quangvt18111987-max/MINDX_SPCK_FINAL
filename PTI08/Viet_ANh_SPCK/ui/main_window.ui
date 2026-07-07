@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1280</width><height>850</height></rect>
+  </property>
+  <property name="styleSheet">
+   <string>
+    QMainWindow { background-color: #121212; }
+    QWidget { color: #FFFFFF; font-family: 'Segoe UI', sans-serif; }
+    QScrollBar:vertical { background: #1E1E1E; width: 10px; border-radius: 5px; }
+    QScrollBar::handle:vertical { background: #333333; border-radius: 5px; }
+    QScrollBar::handle:vertical:hover { background: #00e5ff; }
+    
+    QLineEdit, QComboBox { background-color: #1E1E1E; border: 1px solid #333; border-radius: 8px; padding: 10px; font-size: 14px; }
+    QLineEdit:focus, QComboBox:focus { border: 1px solid #00e5ff; }
+    
+    QPushButton { background-color: #1E1E1E; border: 1px solid #333; border-radius: 8px; font-weight: bold; padding: 10px; }
+    QPushButton:hover { background-color: #333; border: 1px solid #00e5ff; color: #00e5ff; }
+    QPushButton#btn_login, QPushButton#btn_register, QPushButton#btn_add { background-color: #00e5ff; color: #000; border: none; }
+    QPushButton#btn_login:hover, QPushButton#btn_register:hover, QPushButton#btn_add:hover { background-color: #00b3cc; }
+    QPushButton#btn_delete, QPushButton#btn_delete_all { background-color: #ff4757; color: #fff; border: none; }
+    
+    QFrame#sidebar { background-color: #181818; border-right: 1px solid #282828; }
+    QFrame#sidebar QPushButton { text-align: left; padding-left: 20px; border: none; background: transparent; font-size: 14px; border-radius: 8px; margin: 2px 10px; color: #8f8f9d; }
+    QFrame#sidebar QPushButton:hover { background-color: #282828; color: #fff; }
+    QFrame#sidebar QPushButton:checked { background-color: #282828; color: #e1ff00; font-weight: bold; border-left: 4px solid #e1ff00; border-radius: 4px;}
+    
+    QFrame#loginCard, QFrame#registerCard, QFrame#card1, QFrame#card2, QFrame#formFrame { background-color: #16161f; border-radius: 12px; border: 1px solid #282828; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="main_lay">
+    <property name="spacing"><number>0</number></property>
+    <property name="margin"><number>0</number></property>
+    
+    <!-- SIDEBAR -->
+    <item>
+     <widget class="QFrame" name="sidebar">
+      <property name="minimumSize"><size><width>240</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>240</width><height>16777215</height></size></property>
+      <layout class="QVBoxLayout" name="side_lay">
+       <property name="topMargin"><number>30</number></property>
+       <item>
+        <widget class="QLabel" name="lbl_logo">
+         <property name="text"><string>👟 SNEAKER VAULT</string></property>
+         <property name="styleSheet"><string>font-size: 18px; font-weight: bold; color: #00e5ff; margin-bottom: 20px; padding-left:15px;</string></property>
+        </widget>
+       </item>
+       <item><widget class="QPushButton" name="btn_nav_dashboard"><property name="text"><string>📊 Dashboard</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="btn_nav_list"><property name="text"><string>📦 Inventory</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="btn_nav_gallery"><property name="text"><string>🖼️ Gallery</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       <item><widget class="QPushButton" name="btn_logout"><property name="text"><string>🚪 Logout</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- STACKED WIDGET -->
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      
+      <!-- PAGE LOGIN -->
+      <widget class="QWidget" name="page_login">
+       <layout class="QVBoxLayout" name="l_V_lay">
+        <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+        <item>
+         <layout class="QHBoxLayout">
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+          <item>
+           <widget class="QFrame" name="loginCard">
+            <property name="minimumSize"><size><width>400</width><height>380</height></size></property>
+            <layout class="QVBoxLayout" name="cardLoginLay">
+             <property name="spacing"><number>15</number></property><property name="margin"><number>30</number></property>
+             <item><widget class="QLabel" name="lbl_login_title"><property name="text"><string>WELCOME BACK</string></property><property name="styleSheet"><string>font-size: 22px; font-weight: bold; color: #00e5ff; margin-bottom: 15px;</string></property></widget></item>
+             <item><widget class="QLineEdit" name="txt_username"><property name="placeholderText"><string>Username</string></property></widget></item>
+             <item><widget class="QLineEdit" name="txt_password"><property name="placeholderText"><string>Password</string></property><property name="echoMode"><enum>QLineEdit::Password</enum></property></widget></item>
+             <item><widget class="QLabel" name="lbl_message"><property name="styleSheet"><string>color: #ff4757;</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_login"><property name="text"><string>LOGIN</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_go_to_register"><property name="text"><string>Create an account</string></property><property name="styleSheet"><string>background: transparent; border: none; color: #8f8f9d; text-decoration: underline;</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+         </layout>
+        </item>
+        <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       </layout>
+      </widget>
+
+      <!-- PAGE REGISTER -->
+      <widget class="QWidget" name="page_register">
+       <layout class="QVBoxLayout" name="r_V_lay">
+        <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+        <item>
+         <layout class="QHBoxLayout">
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+          <item>
+           <widget class="QFrame" name="registerCard">
+            <property name="minimumSize"><size><width>400</width><height>460</height></size></property>
+            <layout class="QVBoxLayout" name="cardRegLay">
+             <property name="spacing"><number>15</number></property><property name="margin"><number>30</number></property>
+             <item><widget class="QLabel" name="lbl_register_title"><property name="text"><string>CREATE ACCOUNT</string></property><property name="styleSheet"><string>font-size: 22px; font-weight: bold; color: #e1ff00; margin-bottom: 15px;</string></property></widget></item>
+             <item><widget class="QLineEdit" name="txt_reg_username"><property name="placeholderText"><string>Username</string></property></widget></item>
+             <item><widget class="QLineEdit" name="txt_reg_password"><property name="placeholderText"><string>Password</string></property><property name="echoMode"><enum>QLineEdit::Password</enum></property></widget></item>
+             <item><widget class="QLineEdit" name="txt_reg_password_confirm"><property name="placeholderText"><string>Confirm Password</string></property><property name="echoMode"><enum>QLineEdit::Password</enum></property></widget></item>
+             <item><widget class="QLabel" name="lbl_reg_message"><property name="styleSheet"><string>color: #ff4757;</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_register"><property name="text"><string>REGISTER</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_back_to_login"><property name="text"><string>Back to Login</string></property><property name="styleSheet"><string>background: transparent; border: none; color: #8f8f9d; text-decoration: underline;</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+         </layout>
+        </item>
+        <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       </layout>
+      </widget>
+
+      <!-- PAGE DASHBOARD -->
+      <widget class="QWidget" name="page_dashboard">
+       <layout class="QVBoxLayout" name="dashLay">
+        <property name="margin"><number>30</number></property>
+        <item>
+         <layout class="QHBoxLayout">
+          <item><widget class="QLabel" name="lbl_dash_title"><property name="text"><string>Welcome Back!</string></property><property name="styleSheet"><string>font-size: 26px; font-weight: bold; color: #fff;</string></property></widget></item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout">
+          <property name="spacing"><number>20</number></property>
+          <item>
+           <widget class="QFrame" name="card1">
+            <layout class="QVBoxLayout">
+             <item><widget class="QLabel" name="t1"><property name="text"><string>Total Pairs</string></property><property name="styleSheet"><string>color:#8f8f9d;</string></property></widget></item>
+             <item><widget class="QLabel" name="lbl_total_dishes"><property name="text"><string>0</string></property><property name="styleSheet"><string>font-size: 32px; font-weight:bold; color:#00e5ff;</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="card2">
+            <layout class="QVBoxLayout">
+             <item><widget class="QLabel" name="t2"><property name="text"><string>Total Value</string></property><property name="styleSheet"><string>color:#8f8f9d;</string></property></widget></item>
+             <item><widget class="QLabel" name="lbl_avg_price"><property name="text"><string>0 VND</string></property><property name="styleSheet"><string>font-size: 32px; font-weight:bold; color:#e1ff00;</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+         </layout>
+        </item>
+        <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       </layout>
+      </widget>
+
+      <!-- PAGE LIST (INVENTORY) -->
+      <widget class="QWidget" name="page_list">
+       <layout class="QVBoxLayout" name="listPageMainLay">
+        <property name="margin"><number>20</number></property>
+        
+        <item>
+         <layout class="QHBoxLayout">
+          <property name="spacing"><number>15</number></property>
+          <item><widget class="QLabel" name="lbl_col_title"><property name="text"><string>YOUR COLLECTION</string></property><property name="styleSheet"><string>font-size: 20px; font-weight: bold; color: #fff;</string></property></widget></item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+          <item><widget class="QLineEdit" name="txt_search"><property name="placeholderText"><string>🔍 Search Collection...</string></property></widget></item>
+          <item><widget class="QComboBox" name="cb_filter_loai">
+           <property name="minimumSize"><size><width>160</width><height>0</height></size></property>
+           <item><property name="text"><string>Tất cả các hãng</string></property></item>
+           <item><property name="text"><string>Jordan</string></property></item>
+           <item><property name="text"><string>Nike</string></property></item>
+           <item><property name="text"><string>Yeezy</string></property></item>
+           <item><property name="text"><string>Puma</string></property></item>
+           <item><property name="text"><string>New Balance</string></property></item>
+           <item><property name="text"><string>Adidas</string></property></item>
+          </widget></item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout" name="gridCoreContentLay">
+          <property name="spacing"><number>20</number></property>
+          <!-- Scroll Area for Custom Grid -->
+          <item>
+           <widget class="QScrollArea" name="grid_scroll_area">
+            <property name="widgetResizable"><bool>true</bool></property>
+            <property name="styleSheet"><string>QScrollArea { border: none; background: transparent; } QWidget#grid_content { background: transparent; }</string></property>
+            <widget class="QWidget" name="grid_content">
+             <property name="geometry"><rect><x>0</x><y>0</y><width>600</width><height>600</height></rect></property>
+            </widget>
+           </widget>
+          </item>
+          
+          <!-- Add/Edit Form -->
+          <item>
+           <widget class="QFrame" name="formFrame">
+            <property name="minimumSize"><size><width>320</width><height>0</height></size></property>
+            <property name="maximumSize"><size><width>320</width><height>16777215</height></size></property>
+            <layout class="QVBoxLayout" name="formOuterLay">
+             <property name="margin"><number>20</number></property>
+             <property name="spacing"><number>12</number></property>
+             <item><widget class="QLabel" name="lbl_form_title"><property name="text"><string>SNEAKER DETAILS</string></property><property name="styleSheet"><string>font-size: 16px; font-weight: bold; color: #00e5ff;</string></property></widget></item>
+             <item><widget class="QLineEdit" name="txt_ma"><property name="placeholderText"><string>SKU</string></property></widget></item>
+             <item><widget class="QLineEdit" name="txt_ten"><property name="placeholderText"><string>Name</string></property></widget></item>
+             <item><widget class="QComboBox" name="cb_loai">
+              <item><property name="text"><string>Jordan</string></property></item>
+              <item><property name="text"><string>Nike</string></property></item>
+              <item><property name="text"><string>Yeezy</string></property></item>
+              <item><property name="text"><string>Puma</string></property></item>
+              <item><property name="text"><string>New Balance</string></property></item>
+              <item><property name="text"><string>Adidas</string></property></item>
+             </widget></item>
+             <item>
+              <layout class="QHBoxLayout">
+               <item><widget class="QLineEdit" name="txt_size"><property name="placeholderText"><string>Size</string></property></widget></item>
+               <item><widget class="QLineEdit" name="txt_nam"><property name="placeholderText"><string>Year</string></property></widget></item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout">
+               <item><widget class="QComboBox" name="cb_tinhtrang">
+                <item><property name="text"><string>New</string></property></item>
+                <item><property name="text"><string>Used</string></property></item>
+               </widget></item>
+               <item><widget class="QLineEdit" name="txt_soluong"><property name="placeholderText"><string>Qty</string></property></widget></item>
+              </layout>
+             </item>
+             <item><widget class="QLineEdit" name="txt_gia"><property name="placeholderText"><string>Price (VND)</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_select_image"><property name="text"><string>🖼️ Attach Image</string></property></widget></item>
+             
+             <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+             
+             <item><widget class="QPushButton" name="btn_add"><property name="text"><string>ADD SNEAKER</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_update"><property name="text"><string>UPDATE SNEAKER</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_delete"><property name="text"><string>DELETE SNEAKER</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_clear"><property name="text"><string>CLEAR FORM</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      
+      <!-- PAGE GALLERY (KEEP AS FALLBACK) -->
+      <widget class="QWidget" name="page_gallery">
+       <layout class="QVBoxLayout"><item><widget class="QListWidget" name="list_gallery"/></item></layout>
+      </widget>
+      
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

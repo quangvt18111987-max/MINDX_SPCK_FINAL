@@ -1,0 +1,879 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>768</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Trang Chủ - Comic Haven</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Thiết lập Font chữ toàn cục */
+* {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Nền của Window chính */
+QMainWindow, QWidget#centralwidget {
+    background-color: #fafafa;
+}
+
+/* SIDEBAR: Thanh điều hướng bên trái */
+QFrame#sidebar {
+    background-color: #f2d5a9;
+    border-radius: 20px;
+    margin: 10px;
+}
+
+/* Logo Sidebar */
+QLabel#label_logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: #e7514c;
+    padding: 10px;
+}
+
+/* Các nút trong Sidebar */
+QFrame#sidebar QPushButton {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #8397b3;
+    background-color: transparent;
+    border-radius: 12px;
+    border: none;
+    margin: 4px 10px;
+}
+QFrame#sidebar QPushButton:hover, QFrame#sidebar QPushButton:checked {
+    background-color: #e7514c;
+    color: #ffffff;
+}
+
+/* Nút Đăng xuất */
+QPushButton#btnNavLogout {
+    color: #e7514c;
+}
+QPushButton#btnNavLogout:hover {
+    background-color: #e7514c;
+    color: #ffffff;
+}
+
+/* TIÊU ĐỀ CÁC TRANG */
+QLabel#label_home_title, QLabel#labelSettings, QLabel#labelAboutTitle, QLabel#lblReadTitle {
+    font-size: 28px;
+    font-weight: 900;
+    color: #e7514c;
+}
+
+/* THỐNG KÊ (Stats) */
+QLabel#lblStats {
+    font-size: 16px;
+    font-weight: bold;
+    color: #688c45;
+    background-color: #ebcd54;
+    padding: 8px 16px;
+    border-radius: 16px;
+}
+
+/* NÚT ACTION (Trang chủ) */
+QPushButton#btnAddProduct {
+    background-color: #e7514c;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+}
+QPushButton#btnAddProduct:hover { background-color: #c9403a; }
+
+QPushButton#btnEditProduct {
+    background-color: #ebcd54;
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+}
+QPushButton#btnEditProduct:hover { background-color: #d6b840; }
+
+QPushButton#btnDeleteProduct {
+    background-color: transparent;
+    color: #e7514c;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 12px;
+    border: 2px solid #e7514c;
+}
+QPushButton#btnDeleteProduct:hover {
+    background-color: #fce8e8;
+}
+
+/* SCROLL AREA (Chứa truyện) */
+QScrollArea#scrollArea {
+    border: none;
+    background-color: transparent;
+}
+QWidget#scrollAreaWidgetContents {
+    background-color: transparent;
+}
+
+/* TRANG ĐỌC TRUYỆN */
+QPushButton#btnBackToHome {
+    background-color: #8397b3;
+    color: white;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: none;
+}
+QPushButton#btnBackToHome:hover { background-color: #687994; }
+
+QTextBrowser#txtContent {
+    background-color: #ffffff;
+    color: #333333;
+    padding: 30px;
+    font-size: 18px;
+    line-height: 1.8;
+    border: 2px solid #f2d5a9;
+    border-radius: 20px;
+}
+
+/* TRANG CÀI ĐẶT */
+QLabel#labelTheme, QLabel#labelFontSize, QLabel#labelFontColor {
+    font-size: 16px;
+    font-weight: bold;
+    color: #8397b3;
+    margin-top: 10px;
+}
+QComboBox {
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 15px;
+    padding: 10px;
+    border: 2px solid #8397b3;
+    border-radius: 10px;
+    min-width: 250px;
+}
+QComboBox:focus { border: 2px solid #ebcd54; }
+
+QPushButton#btnSaveSettings {
+    background-color: #e7514c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    margin-top: 20px;
+}
+QPushButton#btnSaveSettings:hover { background-color: #c9403a; }
+
+/* TRANG GIỚI THIỆU */
+QTextBrowser#txtAbout {
+    background-color: #ffffff;
+    color: #333333;
+    padding: 20px;
+    font-size: 16px;
+    border: 2px solid #f2d5a9;
+    border-radius: 20px;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>20</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebar">
+      <property name="minimumSize">
+       <size>
+        <width>230</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>230</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <property name="spacing">
+        <number>5</number>
+       </property>
+       <property name="leftMargin">
+        <number>10</number>
+       </property>
+       <property name="topMargin">
+        <number>30</number>
+       </property>
+       <property name="rightMargin">
+        <number>10</number>
+       </property>
+       <property name="bottomMargin">
+        <number>20</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="label_logo">
+         <property name="text">
+          <string>📚 Comic Haven</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_logo">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavHome">
+         <property name="text">
+          <string>🏠  Trang Chủ</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavSettings">
+         <property name="text">
+          <string>⚙️  Cài Đặt</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavAbout">
+         <property name="text">
+          <string>ℹ️  Giới Thiệu</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavLogout">
+         <property name="text">
+          <string>🚪  Đăng Xuất</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="pageHome">
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <property name="spacing">
+         <number>20</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>30</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_title">
+          <item>
+           <widget class="QLabel" name="label_home_title">
+            <property name="text">
+             <string>Thư Viện Của Bạn</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_title">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblStats">
+            <property name="text">
+             <string>📖 Truyện đã đọc: 0</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <property name="spacing">
+           <number>15</number>
+          </property>
+          <item>
+           <widget class="QPushButton" name="btnAddProduct">
+            <property name="text">
+             <string>+ Thêm Truyện</string>
+            </property>
+            <property name="cursor">
+             <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditProduct">
+            <property name="text">
+             <string>✏️ Sửa Truyện</string>
+            </property>
+            <property name="cursor">
+             <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteProduct">
+            <property name="text">
+             <string>🗑️ Xóa Truyện</string>
+            </property>
+            <property name="cursor">
+             <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="scrollArea">
+          <property name="widgetResizable">
+           <bool>true</bool>
+          </property>
+          <widget class="QWidget" name="scrollAreaWidgetContents">
+           <property name="geometry">
+            <rect>
+             <x>0</x>
+             <y>0</y>
+             <width>800</width>
+             <height>550</height>
+            </rect>
+           </property>
+           <layout class="QGridLayout" name="gridLayout_stories">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageReading">
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <property name="spacing">
+         <number>20</number>
+        </property>
+        <property name="leftMargin">
+         <number>40</number>
+        </property>
+        <property name="topMargin">
+         <number>30</number>
+        </property>
+        <property name="rightMargin">
+         <number>40</number>
+        </property>
+        <property name="bottomMargin">
+         <number>30</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_read_top">
+          <item>
+           <widget class="QPushButton" name="btnBackToHome">
+            <property name="text">
+             <string>⬅️ Trở về</string>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>120</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="cursor">
+             <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblReadTitle">
+          <property name="text">
+           <string>Tên Truyện Đang Đọc</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTextBrowser" name="txtContent">
+          <property name="html">
+           <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Segoe UI'; font-size:18px; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Nội dung truyện sẽ được hiển thị tại đây...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageSettings">
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>40</number>
+        </property>
+        <property name="topMargin">
+         <number>40</number>
+        </property>
+        <property name="rightMargin">
+         <number>40</number>
+        </property>
+        <property name="bottomMargin">
+         <number>40</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="labelSettings">
+          <property name="text">
+           <string>⚙️ Cài Đặt Ứng Dụng</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelTheme">
+          <property name="text">
+           <string>Chủ đề (Theme):</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="combo_theme">
+          <item>
+           <property name="text">
+            <string>Giao diện Sáng (Modern Comic)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Giao diện Tối (Dark Mode)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Giấy Cổ (Sepia)</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelFontSize">
+          <property name="text">
+           <string>Cỡ chữ (Font size) khi đọc:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="combo_font_size">
+          <item>
+           <property name="text">
+            <string>Nhỏ (14px)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Vừa (18px)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Lớn (22px)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Rất lớn (26px)</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelFontColor">
+          <property name="text">
+           <string>Màu sắc điểm nhấn:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="combo_font_color">
+          <item>
+           <property name="text">
+            <string>Đỏ Coral (Mặc định)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Vàng Năng Động</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Xanh Slate</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QPushButton" name="btnSaveSettings">
+            <property name="text">
+             <string>Lưu Cài Đặt</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>200</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="cursor">
+             <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="verticalSpacer2">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageAbout">
+       <layout class="QVBoxLayout" name="verticalLayout_6">
+        <property name="spacing">
+         <number>20</number>
+        </property>
+        <property name="leftMargin">
+         <number>40</number>
+        </property>
+        <property name="topMargin">
+         <number>40</number>
+        </property>
+        <property name="rightMargin">
+         <number>40</number>
+        </property>
+        <property name="bottomMargin">
+         <number>40</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="labelAboutTitle">
+          <property name="text">
+           <string>ℹ️ Giới Thiệu Ứng Dụng</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTextBrowser" name="txtAbout">
+          <property name="html">
+           <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h2 style="color:#e7514c;"&gt;Comic Haven E-Reader v4.0&lt;/h2&gt;
+&lt;p&gt;Một ứng dụng đọc và quản lý truyện tranh được thiết kế lại hoàn toàn với phong cách Modern Comic, mang đến trải nghiệm trẻ trung, năng động và thân thiện với người dùng.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Tính năng nổi bật:&lt;/b&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Giao diện UI/UX hoàn toàn mới, đồng bộ màu sắc.&lt;/li&gt;
+&lt;li&gt;Quản lý danh sách truyện (Thêm, Sửa, Xóa) trực quan.&lt;/li&gt;
+&lt;li&gt;Chế độ đọc truyện toàn màn hình thoải mái.&lt;/li&gt;
+&lt;li&gt;Tùy chỉnh linh hoạt (Cỡ chữ, Màu sắc, Theme).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;
+&lt;p style="color:#8397b3;"&gt;© 2026 Bản quyền thuộc về Comic Haven Studio.&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     <widget class="QWidget" name="pageStoryDetail">
+    <layout class="QVBoxLayout" name="verticalLayoutDetail">
+     <property name="spacing">
+      <number>20</number>
+     </property>
+     <property name="leftMargin">
+      <number>40</number>
+     </property>
+     <property name="topMargin">
+      <number>30</number>
+     </property>
+     <property name="rightMargin">
+      <number>40</number>
+     </property>
+     <property name="bottomMargin">
+      <number>30</number>
+     </property>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayoutTop">
+       <item>
+        <widget class="QPushButton" name="btnBackFromDetail">
+         <property name="text">
+          <string>Trở về</string>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacerDetail">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayoutContent">
+       <property name="spacing">
+        <number>40</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblDetailImage">
+         <property name="text">
+          <string>Image</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>300</width>
+           <height>420</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>300</width>
+           <height>420</height>
+          </size>
+         </property>
+         <property name="scaledContents">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayoutInfo">
+         <property name="spacing">
+          <number>20</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lblDetailTitle">
+           <property name="text">
+            <string>Tên Truyện</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblDetailAuthor">
+           <property name="text">
+            <string>Tác giả: </string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTextBrowser" name="lblDetailDesc">
+           <property name="html">
+            <string>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;&lt;html&gt;&lt;body&gt;&lt;p&gt;Tóm tắt...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+           </property>
+           <property name="readOnly">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayoutAction">
+           <item>
+            <widget class="QPushButton" name="btnReadStory">
+             <property name="text">
+              <string>📖 Đọc Truyện</string>
+             </property>
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacerAction">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget></widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ProductsWidget</class>
+ <widget class="QWidget" name="ProductsWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>850</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Quản Lý Sản Phẩm</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QWidget { background-color: #1e1e2e; font-family: 'Segoe UI', Arial, sans-serif; color: #cdd6f4; font-size: 14px; }
+QLabel#titleLabel { font-size: 26px; font-weight: bold; color: #89b4fa; margin-bottom: 10px; }
+QLineEdit, QSpinBox, QComboBox { background-color: #313244; border: 2px solid #45475a; border-radius: 8px; padding: 10px; color: #cdd6f4; }
+QLineEdit:focus, QSpinBox:focus { border: 2px solid #89b4fa; }
+QPushButton { background-color: #89b4fa; color: #11111b; border-radius: 8px; padding: 10px 20px; font-weight: bold; border: none; }
+QPushButton:hover { background-color: #b4befe; }
+QTableWidget { background-color: #1e1e2e; border: 1px solid #45475a; border-radius: 8px; gridline-color: #313244; alternate-background-color: #181825; }
+QHeaderView::section { background-color: #313244; padding: 10px; border: none; font-weight: bold; color: #89b4fa; }
+QLabel#lblImagePreview { background-color: #313244; border: 2px dashed #45475a; border-radius: 8px; color: #a6adc8; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="leftMargin">
+    <number>30</number>
+   </property>
+   <property name="topMargin">
+    <number>30</number>
+   </property>
+   <property name="rightMargin">
+    <number>30</number>
+   </property>
+   <property name="bottomMargin">
+    <number>30</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="topNavLayout">
+     <item>
+      <widget class="QPushButton" name="btnBackHome">
+       <property name="styleSheet">
+        <string>background-color: #f9e2af; color: #11111b;</string>
+       </property>
+       <property name="text">
+        <string>🏠 Về Trang Chủ</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacerTop">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="titleLabel">
+     <property name="text">
+      <string>QUẢN LÝ SỐ LƯỢNG HẢI SẢN</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <property name="bottomMargin">
+      <number>15</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblImagePreview">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Ảnh</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnChooseImage">
+       <property name="styleSheet">
+        <string>background-color: #cba6f7; color: #11111b;</string>
+       </property>
+       <property name="text">
+        <string>🖼 Chọn Ảnh</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="inpProductName">
+       <property name="placeholderText">
+        <string>Nhập tên hải sản...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboCategory">
+       <item>
+        <property name="text">
+         <string>Tôm</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Cá</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Mực</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Khác</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="spinQuantity">
+       <property name="suffix">
+        <string> Kg</string>
+       </property>
+       <property name="maximum">
+        <number>9999</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnAddProduct">
+       <property name="text">
+        <string>+ Thêm Hàng</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnEditProduct">
+       <property name="styleSheet">
+        <string>background-color: #f9e2af; color: #11111b;</string>
+       </property>
+       <property name="text">
+        <string>✏️ Sửa Hàng</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnDeleteProduct">
+       <property name="styleSheet">
+        <string>background-color: #f38ba8; color: #11111b;</string>
+       </property>
+       <property name="text">
+        <string>🗑️ Xóa</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="tableProducts">
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+     <column>
+      <property name="text">
+       <string>Hình Ảnh</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Mã Hàng</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Tên Hải Sản</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Phân Loại</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Tồn Kho (Kg)</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Thao Tác</string>
+      </property>
+     </column>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

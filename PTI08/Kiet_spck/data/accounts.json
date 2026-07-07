@@ -1,0 +1,9 @@
+{
+    "admin": {
+        "password": "123"
+    },
+    "111": {
+        "password": "111",
+        "read_count": 38
+    }
+}

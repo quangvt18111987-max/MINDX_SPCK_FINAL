@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RegisterWidget</class>
+ <widget class="QWidget" name="RegisterWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Đăng Ký Tài Khoản</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QWidget { background-color: #1e1e2e; font-family: 'Segoe UI', Arial, sans-serif; color: #cdd6f4; font-size: 14px; }
+QLabel#titleLabel { font-size: 26px; font-weight: bold; color: #89b4fa; margin-bottom: 20px; }
+QLineEdit { background-color: #313244; border: 2px solid #45475a; border-radius: 8px; padding: 12px; color: #cdd6f4; }
+QLineEdit:focus { border: 2px solid #89b4fa; }
+QPushButton#btnRegisterAction { background-color: #89b4fa; color: #11111b; border-radius: 8px; padding: 12px; font-weight: bold; font-size: 15px; border: none; }
+QPushButton#btnRegisterAction:hover { background-color: #b4befe; }
+QPushButton#btnGoToLogin { background-color: transparent; color: #a6adc8; border: none; text-decoration: underline; }
+QPushButton#btnGoToLogin:hover { color: #89b4fa; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="leftMargin">
+    <number>40</number>
+   </property>
+   <property name="rightMargin">
+    <number>40</number>
+   </property>
+   <item>
+    <spacer name="verticalSpacerTop">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QLabel" name="titleLabel">
+     <property name="text">
+      <string>ĐĂNG KÝ TÀI KHOẢN</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="regUsername">
+     <property name="placeholderText">
+      <string>Tạo tên đăng nhập...</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="regPassword">
+     <property name="echoMode">
+      <enum>QLineEdit::Password</enum>
+     </property>
+     <property name="placeholderText">
+      <string>Tạo mật khẩu...</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="regConfirmPassword">
+     <property name="echoMode">
+      <enum>QLineEdit::Password</enum>
+     </property>
+     <property name="placeholderText">
+      <string>Nhập lại mật khẩu...</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnRegisterAction">
+     <property name="text">
+      <string>TẠO TÀI KHOẢN</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnGoToLogin">
+     <property name="text">
+      <string>Đã có tài khoản? Quay lại Đăng Nhập</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacerBottom">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
